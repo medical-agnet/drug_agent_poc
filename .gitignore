@@ -1,0 +1,13 @@
+.env
+__pycache__/
+*.py[cod]
+
+chroma_db/
+raw_corpus.jsonl
+counts.json
+*_evidence.json
+
+state_*.json
+descriptor_meta.json
+models/mlruns/
+
