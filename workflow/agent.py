@@ -8,11 +8,10 @@ from pathlib import Path
 from typing import List, Optional
 
 try:
-    from drug_agent.ingestion.chroma_store import CHROMA_PATH, chroma_exists
-    from drug_agent.ingestion.pipeline import fetch_and_ingest
-except ModuleNotFoundError:
     from ingestion.chroma_store import CHROMA_PATH, chroma_exists
     from ingestion.pipeline import fetch_and_ingest
+except ModuleNotFoundError:
+    pass
 
 from .agent_defaults import DEFAULT_DESCRIPTORS
 from .env import load_local_env

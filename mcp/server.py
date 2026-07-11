@@ -16,19 +16,14 @@ except ImportError as exc:  # pragma: no cover - exercised only without optional
     ) from exc
 
 try:
-    from drug_agent.descriptors.compute import compute_descriptors as compute_rdkit_descriptors
-    from drug_agent.ingestion.pipeline import fetch_and_ingest
-    from drug_agent.ingestion.retriever import search
-    from drug_agent.stats.prefilter import classify_descriptors
-    from drug_agent.workflow.agent import run_agent
-    from drug_agent.workflow.graph import load_or_create_state, run_graph_round as invoke_graph_round
-except ModuleNotFoundError:
     from descriptors.compute import compute_descriptors as compute_rdkit_descriptors
     from ingestion.pipeline import fetch_and_ingest
     from ingestion.retriever import search
     from stats.prefilter import classify_descriptors
     from workflow.agent import run_agent
     from workflow.graph import load_or_create_state, run_graph_round as invoke_graph_round
+except ModuleNotFoundError:
+    pass
 
 mcp = FastMCP("drug-descriptor-agent")
 
